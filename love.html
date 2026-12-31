@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كل عام وانتي بخير نوني ❤️</title>
+    <!-- استيراد خطوط عربية جميلة -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Marhey:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #050508;
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* كانفاس الألعاب النارية */
+        #fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* حاوية الظرف القلب */
+        .heart-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+
+        .heart-wrapper.hidden {
+            opacity: 0;
+            transform: scale(0.2);
+            pointer-events: none;
+        }
+
+        /* رسم القلب */
+        .heart {
+            position: relative;
+            width: 140px;
+            height: 125px;
+            animation: heartbeat 1.3s infinite;
+            filter: drop-shadow(0 0 25px rgba(255, 20, 80, 0.8));
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 72px;
+            height: 115px;
+            border-radius: 50px 50px 0 0;
+            background: linear-gradient(135deg, #ff2a6d, #d90429);
+        }
+
+        .heart::before {
+            left: 70px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        /* خط الظرف داخل القلب */
+        .envelope-flap {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 45px solid transparent;
+            border-right: 45px solid transparent;
+            border-top: 35px solid rgba(255, 255, 255, 0.35);
+            z-index: 5;
+        }
+
+        .tap-text {
+            margin-top: 30px;
+            font-family: 'Marhey', cursive;
+            font-size: 1.3rem;
+            color: #ff85a1;
+            text-shadow: 0 0 10px rgba(255, 133, 161, 0.6);
+            animation: fadeText 1.5s infinite alternate;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            70% { transform: scale(1); }
+        }
+
+        @keyframes fadeText {
+            from { opacity: 0.5; transform: translateY(0); }
+            to { opacity: 1; transform: translateY(-5px); }
+        }
+
+        /* بطاقة الرسالة بأسلوب هيلو كيتي */
+        .kitty-card {
+            position: fixed;
+            z-index: 20;
+            width: 90%;
+            max-width: 480px;
+            background: #ffffff;
+            border: 6px solid #ff69b4;
+            border-radius: 35px;
+            padding: 55px 25px 35px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(255, 105, 180, 0.8), inset 0 0 20px #ffe6f2;
+            transform: scale(0) translateY(50px);
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+
+        .kitty-card.show {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* فيونكة هيلو كيتي أعلى البطاقة */
+        .kitty-bow {
+            position: absolute;
+            top: -32px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 110px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .bow-left, .bow-right {
+            width: 45px;
+            height: 45px;
+            background: #ff1493;
+            border: 4px solid #222;
+            border-radius: 50% 40% 40% 50%;
+        }
+
+        .bow-right {
+            border-radius: 40% 50% 50% 40%;
+        }
+
+        .bow-center {
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            background: #ff1493;
+            border: 4px solid #222;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        /* آذان القطة */
+        .kitty-ear-left, .kitty-ear-right {
+            position: absolute;
+            top: -22px;
+            width: 40px;
+            height: 40px;
+            background: #fff;
+            border-top: 6px solid #ff69b4;
+            border-left: 6px solid #ff69b4;
+            z-index: -1;
+        }
+
+        .kitty-ear-left {
+            left: 35px;
+            transform: rotate(25deg);
+            border-radius: 10px 0 0 0;
+        }
+
+        .kitty-ear-right {
+            right: 35px;
+            transform: rotate(65deg);
+            border-radius: 10px 0 0 0;
+        }
+
+        .card-header {
+            font-family: 'Marhey', cursive;
+            color: #ff1493;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .message-text {
+            font-family: 'Marhey', cursive;
+            font-size: 1.25rem;
+            line-height: 1.9;
+            color: #d61c6c;
+            background: #fff0f6;
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px dashed #ff85c0;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.15);
+        }
+
+        .whiskers {
+            margin-top: 18px;
+            font-size: 1.4rem;
+            color: #ff69b4;
+            letter-spacing: 5px;
+        }
+
+        /* زر إعادة تشغيل الألعاب النارية أو كتم الصوت */
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 30;
+            display: none;
+            gap: 10px;
+        }
+
+        .btn-control {
+            background: rgba(255, 105, 180, 0.25);
+            border: 1px solid #ff69b4;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-control:hover {
+            background: #ff69b4;
+        }
+
+        @media (max-width: 480px) {
+            .message-text {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+            .card-header {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية الألعاب النارية -->
+    <canvas id="fireworks"></canvas>
+
+    <!-- الظرف على شكل قلب -->
+    <div class="heart-wrapper" id="heartWrapper" onclick="openSurprise()">
+        <div class="heart">
+            <div class="envelope-flap"></div>
+        </div>
+        <div class="tap-text">اضغطي لفتح الظرف يا نوني 💌</div>
+    </div>
+
+    <!-- بطاقة الرسالة بأسلوب هيلو كيتي -->
+    <div class="kitty-card" id="kittyCard">
+        <div class="kitty-ear-left"></div>
+        <div class="kitty-ear-right"></div>
+        <div class="kitty-bow">
+            <div class="bow-left"></div>
+            <div class="bow-center"></div>
+            <div class="bow-right"></div>
+        </div>
+
+        <div class="card-header">
+            🎀 إلى حبيبتي نوني 🎀
+        </div>
+
+        <div class="message-text">
+            كل عام وانتي بالف الف خير حياتي ذي السنة الثانية واحنا مع بعض وان شاءالله ندوم واععيدك في كل سنوات حياتي معك ان شاءالله النجاح وتحقيق الامنيات ياربي ❤️✨
+        </div>
+
+        <div class="whiskers">
+            🐾 ♡ 🎀 ♡ 🐾
+        </div>
+    </div>
+
+    <!-- أزرار التحكم بالصوت -->
+    <div class="controls" id="controls">
+        <button class="btn-control" id="musicBtn" onclick="toggleMusic()">🔊 إيقاف الموسيقى</button>
+    </div>
+
+    <script>
+        // --- 1. نظام الألعاب النارية ---
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        let fireworks = [];
+        let particles = [];
+        let isCelebrationActive = false;
+
+        class Firework {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = height;
+                this.targetY = Math.random() * (height * 0.5) + 50;
+                this.speed = Math.random() * 3 + 4;
+                this.angle = -Math.PI / 2 + (Math.random() - 0.5) * 0.2;
+                this.vx = Math.cos(this.angle) * this.speed;
+                this.vy = Math.sin(this.angle) * this.speed;
+                this.hue = Math.random() * 360;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.y <= this.targetY) {
+                    this.explode();
+                    return false;
+                }
+                return true;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                ctx.fillStyle = `hsl(${this.hue}, 100%, 60%)`;
+                ctx.fill();
+            }
+            explode() {
+                const particleCount = 60;
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push(new Particle(this.x, this.y, this.hue));
+                }
+            }
+        }
+
+        class Particle {
+            constructor(x, y, hue) {
+                this.x = x;
+                this.y = y;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5 + 1;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.gravity = 0.05;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.01;
+                this.hue = hue + (Math.random() * 30 - 15);
+            }
+            update() {
+                this.vx *= 0.98;
+                this.vy *= 0.98;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+                return this.alpha > 0;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = `hsl(${this.hue}, 100%, 65%)`;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function animateFireworks() {
+            ctx.fillStyle = 'rgba(5, 5, 8, 0.2)';
+            ctx.fillRect(0, 0, width, height);
+
+            if (isCelebrationActive && Math.random() < 0.08) {
+                fireworks.push(new Firework());
+            }
+
+            fireworks = fireworks.filter(fw => {
+                fw.draw();
+                return fw.update();
+            });
+
+            particles = particles.filter(p => {
+                p.draw();
+                return p.update();
+            });
+
+            requestAnimationFrame(animateFireworks);
+        }
+        animateFireworks();
+
+        // --- 2. موسيقى الأعياد (Web Audio API - تعمل بدون ملفات خارجية) ---
+        let audioCtx;
+        let isPlaying = false;
+        let melodyInterval;
+
+        // نغمات لحن احتفالي (Jingle Bells / Happy New Year vibe)
+        const notes = [
+            { freq: 329.63, dur: 0.25 }, { freq: 329.63, dur: 0.25 }, { freq: 329.63, dur: 0.5 },
+            { freq: 329.63, dur: 0.25 }, { freq: 329.63, dur: 0.25 }, { freq: 329.63, dur: 0.5 },
+            { freq: 329.63, dur: 0.25 }, { freq: 392.00, dur: 0.25 }, { freq: 261.63, dur: 0.35 }, { freq: 293.66, dur: 0.15 }, { freq: 329.63, dur: 0.8 },
+            { freq: 349.23, dur: 0.25 }, { freq: 349.23, dur: 0.25 }, { freq: 349.23, dur: 0.35 }, { freq: 349.23, dur: 0.15 },
+            { freq: 349.23, dur: 0.25 }, { freq: 329.63, dur: 0.25 }, { freq: 329.63, dur: 0.25 }, { freq: 329.63, dur: 0.25 },
+            { freq: 329.63, dur: 0.25 }, { freq: 293.66, dur: 0.25 }, { freq: 293.66, dur: 0.25 }, { freq: 329.63, dur: 0.25 }, { freq: 293.66, dur: 0.5 }, { freq: 392.00, dur: 0.5 }
+        ];
+
+        function playNote(freq, duration) {
+            if (!audioCtx || !isPlaying) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine'; // صوت ناعم يشبه صندوق الموسيقى (Music Box)
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function startMusicLoop() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            isPlaying = true;
+            let step = 0;
+
+            function nextNote() {
+                if (!isPlaying) return;
+                const note = notes[step];
+                playNote(note.freq, note.dur * 0.9);
+                step = (step + 1) % notes.length;
+                melodyInterval = setTimeout(nextNote, note.dur * 1000);
+            }
+            nextNote();
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('musicBtn');
+            if (isPlaying) {
+                isPlaying = false;
+                clearTimeout(melodyInterval);
+                btn.innerText = '🔇 تشغيل الموسيقى';
+            } else {
+                startMusicLoop();
+                btn.innerText = '🔊 إيقاف الموسيقى';
+            }
+        }
+
+        // --- 3. فتح الظرف وإظهار المفاجأة ---
+        function openSurprise() {
+            // إخفاء القلب
+            document.getElementById('heartWrapper').classList.add('hidden');
+            
+            // إظهار البطاقة
+            setTimeout(() => {
+                document.getElementById('kittyCard').classList.add('show');
+                document.getElementById('controls').style.display = 'flex';
+            }, 300);
+
+            // إطلاق دفعة ألعاب نارية فورية وكثيفة
+            isCelebrationActive = true;
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => fireworks.push(new Firework()), i * 200);
+            }
+
+            // تشغيل الموسيقى
+            startMusicLoop();
+        }
+    </script>
+</body>
+</html>
